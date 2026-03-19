@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: #000; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .welcome { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+    .email { color: #9ca3af; font-size: 1rem; margin-bottom: 32px; }
+    .logout-btn { background: #3b5bdb; color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 1rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background .2s; }
+    .logout-btn:hover { background: #2f4ac0; }
+  </style>
+</head>
+<body>
+  <p class="welcome">👋 Welcome back!</p>
+  <p class="email" id="userEmail">Loading...</p>
+  <button class="logout-btn" id="logoutBtn">Logout</button>
+
+  <script type="module">
+    import { auth } from './firebase-config.js';
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('userEmail').textContent = user.email || user.displayName;
+      } else {
+        window.location.href = 'home.html';
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      signOut(auth).then(() => window.location.href = 'home.html');
+    });
+  </script>
+</body>
+</html>
